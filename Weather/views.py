@@ -1,6 +1,10 @@
 import requests
 from django.shortcuts import render
 from Weather.models import SearchHistory   # ✅ fix app name (lowercase)
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 def home(request):
     weather_data = None
@@ -10,7 +14,7 @@ def home(request):
         city = request.POST.get("city")
 
         if city:   # ✅ prevent empty input
-            API_KEY = "3b6a6cc1ba4dde80a07aadca30018fb4"
+            API_KEY = os.getenv("API_KEY")
             url = f'https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}&units=metric'
 
             response = requests.get(url)
