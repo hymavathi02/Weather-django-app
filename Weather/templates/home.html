@@ -1,0 +1,48 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'style.css' %}">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="city" placeholder="EnterCity" required>
+    <button type="submit">Get Weather</button>
+</form>
+
+{% if error %}
+    <p style="color: red;">{{ error }}</p>
+{% endif %}
+
+{% if weather %}
+<div class="weather box">
+    <h2> {{weather.city}}</h2>
+    <p> Temperature:☀️ {{ weather.temperature }} °C</p>
+    <p>
+    {% if "clear" in weather.condition %}
+        ☀️
+    {% elif "cloud" in weather.condition %}
+        ☁️
+    {% elif "rain" in weather.condition %}
+        🌧️
+    {% else %}
+        🌤️
+    {% endif %}
+    {{ weather.temperature }} °C
+</p>
+</div>
+{% endif%}
+<div class="history">
+    <h3>Recent Searches</h3>
+    <ul>
+        {% for item in history %}
+        <li>{{item.city}}</li>
+        {% empty %}
+        <li> No Searches Yet</li>
+        {% endfor %}</ul>
+</div>
+</body>
+</html>
